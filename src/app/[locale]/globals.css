@@ -241,6 +241,76 @@
   font-family: var(--font-serif);
 }
 
+/* Editorial reading styles for single articles. Unlayered so these win over
+   the Tailwind typography plugin's responsive prose sizes. */
+.article-prose {
+  font-size: 1.1875rem;
+  line-height: 1.8;
+}
+
+.article-prose p {
+  margin-block: 1.15rem;
+}
+
+.article-prose h2,
+.article-prose h3,
+.article-prose h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.article-prose h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.9rem;
+}
+
+.article-prose h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.45rem;
+}
+
+.article-prose strong {
+  font-weight: 600;
+}
+
+.article-prose a {
+  text-decoration-color: var(--ring);
+  text-underline-offset: 3px;
+}
+
+.article-prose blockquote {
+  margin-block: 2rem;
+  border-left: 3px solid var(--foreground);
+  padding-left: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.article-prose > p:first-of-type::first-letter {
+  float: left;
+  padding-right: 0.12em;
+  padding-top: 0.06em;
+  font-family: var(--font-serif);
+  font-size: 3.35em;
+  font-weight: 600;
+  line-height: 0.8;
+}
+
+.article-prose figure {
+  margin-block: 2rem;
+}
+
+.article-prose figcaption {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
 html {
   opacity: 0;
 }
