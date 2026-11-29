@@ -55,8 +55,11 @@ export default async function RootLayout({ children, params }: LocaleParams & {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <link href="/favicon.ico" rel="icon" sizes="32x32" />
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+        <link href="/favicon.ico" rel="icon" sizes="any" />
+        <link href="/favicon-32x32.png" rel="icon" type="image/png" sizes="32x32" />
+        <link href="/favicon-48x48.png" rel="icon" type="image/png" sizes="48x48" />
+        <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
       </head>
       <body>
         <JsonLd data={[organizationJsonLd(), websiteJsonLd({ locale: resolvedLocale })]} />
