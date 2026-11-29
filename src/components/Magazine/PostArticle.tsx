@@ -94,18 +94,22 @@ export const PostArticle = async ({
 
       <div className="flex flex-col items-center gap-4 pt-8">
         <div className="container">
-          <RichText
-            className="max-w-[48rem] mx-auto"
-            data={post.content}
-            enableGutter={false}
-            proseSize="lg"
-          />
+          <div className="mx-auto max-w-[52rem] rounded-2xl border border-border bg-white px-5 py-9 shadow-sm dark:bg-[#151515] md:px-12 md:py-14">
+            <RichText
+              className="article-prose"
+              data={post.content}
+              enableGutter={false}
+              proseSize="lg"
+            />
+          </div>
 
           <CommentsSection postId={String(post.id)} />
 
           {relatedPosts.length > 0 && (
             <section className="mt-14 border-t border-border pt-10">
-              <h2 className="mb-6 text-2xl font-semibold">{t('relatedPosts')}</h2>
+              <h2 className="mb-6 font-serif text-3xl font-semibold tracking-tight">
+                {t('relatedPosts')}
+              </h2>
               <RelatedPosts docs={relatedPosts} enableGutter={false} />
             </section>
           )}
