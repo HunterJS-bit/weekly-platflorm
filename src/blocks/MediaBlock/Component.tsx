@@ -37,6 +37,7 @@ export const MediaBlock: React.FC<Props> = (props) => {
   const credit = mediaResource?.credit
   const hasCaption = Boolean(caption || credit)
   const isOverlay = hasCaption && (captionPosition ?? 'below') === 'overlay'
+  const hasCaptionBar = hasCaption && !isOverlay
 
   const renderCaption = (variant: 'inline' | 'overlay' | 'lightbox') => {
     const onDarkBackground = variant !== 'inline'
@@ -49,8 +50,9 @@ export const MediaBlock: React.FC<Props> = (props) => {
             enableGutter={false}
             enableProse={!onDarkBackground}
             className={cn(
-              onDarkBackground &&
-                'text-white/90 [&_a]:text-white [&_a]:underline [&_a]:underline-offset-2 [&_h1]:text-lg [&_h2]:text-lg [&_h3]:text-base [&_p]:my-1 [&_p]:text-sm [&_p]:leading-6',
+              onDarkBackground
+                ? 'text-white/90 [&_a]:text-white [&_a]:underline [&_a]:underline-offset-2 [&_h1]:text-lg [&_h2]:text-lg [&_h3]:text-base [&_p]:my-1 [&_p]:text-sm [&_p]:leading-6'
+                : 'text-sm text-muted-foreground [&_p]:my-0 [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-2',
             )}
           />
         )}
@@ -70,7 +72,11 @@ export const MediaBlock: React.FC<Props> = (props) => {
 
   const image = (
     <Media
-      imgClassName={cn('border border-border rounded-[0.8rem]', imgClassName)}
+      imgClassName={cn(
+        'rounded-[0.8rem]',
+        !hasCaptionBar && 'border border-border',
+        imgClassName,
+      )}
       resource={media}
       src={staticImage}
     />
@@ -114,23 +120,24 @@ export const MediaBlock: React.FC<Props> = (props) => {
               {renderCaption('overlay')}
             </div>
           </div>
+        ) : hasCaptionBar ? (
+          // Caption shares the image frame so it reads as part of the picture
+          // instead of a detached paragraph below it.
+          <div
+            className={cn('overflow-hidden rounded-[0.8rem] border border-border bg-muted/40', {
+              container: !disableInnerContainer,
+            })}
+          >
+            {imageWithLightbox}
+            <div className="border-t border-border px-4 py-3">
+              <div className={cn('mx-auto text-center', captionClassName)}>
+                {renderCaption('inline')}
+              </div>
+            </div>
+          </div>
         ) : (
           imageWithLightbox
         ))}
-
-      {hasCaption && !isOverlay && (
-        <div
-          className={cn(
-            'mt-6',
-            {
-              container: !disableInnerContainer,
-            },
-            captionClassName,
-          )}
-        >
-          {renderCaption('inline')}
-        </div>
-      )}
     </div>
   )
 }
