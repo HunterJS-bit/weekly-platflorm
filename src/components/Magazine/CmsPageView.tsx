@@ -4,7 +4,6 @@ import React from 'react'
 import PageClient from '@/app/[locale]/[slug]/page.client'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { RenderHero } from '@/heros/RenderHero'
-import { PayloadRedirects } from '@/components/PayloadRedirects'
 import { JsonLd } from '@/components/JsonLd'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { breadcrumbJsonLd, webPageJsonLd } from '@/utilities/structuredData'
@@ -40,8 +39,6 @@ export const CmsPageView = ({
         ]}
       />
       <PageClient />
-      {/* Allows redirects for valid pages too */}
-      <PayloadRedirects disableNotFound url={path === '/' ? '/home' : path} />
 
       {draft && <LivePreviewListener />}
 
