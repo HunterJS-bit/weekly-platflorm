@@ -82,6 +82,11 @@ const getPagesSitemap = unstable_cache(
             hreflang: localeBcp47(defaultLocale),
             hrefIsAbsolute: true,
           },
+          {
+            href: loc,
+            hreflang: 'x-default',
+            hrefIsAbsolute: true,
+          },
         ],
       })
     }

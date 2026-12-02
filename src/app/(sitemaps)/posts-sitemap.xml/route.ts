@@ -86,6 +86,11 @@ export async function GET() {
         hreflang: localeBcp47(defaultLocale),
         hrefIsAbsolute: true,
       },
+      {
+        href: entry.loc,
+        hreflang: 'x-default',
+        hrefIsAbsolute: true,
+      },
     ],
     ...(entry.image
       ? {
