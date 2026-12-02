@@ -25,7 +25,9 @@ export const organizationJsonLd = (): JsonLdObject => ({
   url: absoluteUrl('/'),
   logo: {
     '@type': 'ImageObject',
-    url: absoluteUrl('/favicon.svg'),
+    url: absoluteUrl('/logo.png'),
+    width: 512,
+    height: 512,
   },
 })
 

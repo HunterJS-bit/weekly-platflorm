@@ -36,6 +36,24 @@ export const getMediaURL = (
   return url ? absoluteUrl(url) : null
 }
 
+/**
+ * Returns the intrinsic dimensions of the image variant that `getMediaURL`
+ * resolves to, so Open Graph tags describe the real asset instead of always
+ * assuming the default 1200x630.
+ */
+export const getMediaDimensions = (
+  image?: Media | number | null,
+  preferredSize: 'og' | 'xlarge' | 'large' | 'medium' = 'og',
+): { width: number; height: number } | null => {
+  if (!image || typeof image !== 'object') return null
+
+  const sized = image.sizes?.[preferredSize]
+  const width = sized?.width ?? image.width
+  const height = sized?.height ?? image.height
+
+  return width && height ? { width, height } : null
+}
+
 export const buildSeoTitle = (title?: string | null): string => {
   if (!title) return SITE_NAME
   if (title.includes(SITE_NAME)) return title
@@ -49,6 +67,8 @@ type SeoMetadataArgs = {
   path?: string
   image?: string | null
   imageAlt?: string | null
+  imageWidth?: number | null
+  imageHeight?: number | null
   type?: 'website' | 'article'
   publishedTime?: string | null
   modifiedTime?: string | null
@@ -65,6 +85,8 @@ export const buildSeoMetadata = ({
   path = '/',
   image,
   imageAlt,
+  imageWidth,
+  imageHeight,
   type = 'website',
   publishedTime,
   modifiedTime,
@@ -90,8 +112,8 @@ export const buildSeoMetadata = ({
     images: [
       {
         url: resolvedImage,
-        width: 1200,
-        height: 630,
+        width: imageWidth || 1200,
+        height: imageHeight || 630,
         alt: imageAlt || resolvedTitle,
       },
     ],

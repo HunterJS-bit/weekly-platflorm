@@ -31,4 +31,6 @@ export const localeAlternates = (
   canonicalUrl: string,
 ): Record<string, string> => ({
   [localeBcp47(locale)]: canonicalUrl,
+  // Fallback for languages we do not publish a dedicated version for.
+  'x-default': canonicalUrl,
 })
