@@ -11,7 +11,7 @@ import {
   localizeCategoryDescription,
   localizeCategoryTitle,
 } from '@/utilities/localizeCategory'
-import { buildSeoMetadata, getMediaURL } from '@/utilities/seo'
+import { buildSeoMetadata, getMediaDimensions, getMediaURL } from '@/utilities/seo'
 import { breadcrumbJsonLd, categoryJsonLd } from '@/utilities/structuredData'
 
 type Args = {
@@ -48,6 +48,8 @@ export async function generateMetadata({
   const description =
     localizeCategoryDescription(category, locale) || t('metadataDescription', { title })
 
+  const imageDimensions = getMediaDimensions(category.meta?.image, 'og')
+
   return buildSeoMetadata({
     title,
     description,
@@ -56,6 +58,8 @@ export async function generateMetadata({
     imageAlt: category.meta?.image && typeof category.meta.image === 'object'
       ? category.meta.image.alt
       : title,
+    imageWidth: imageDimensions?.width,
+    imageHeight: imageDimensions?.height,
     locale,
   })
 }

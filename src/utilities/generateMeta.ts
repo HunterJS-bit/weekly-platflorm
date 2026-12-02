@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import type { Page, Post } from '../payload-types'
 
 import { localizeCategoryTitle } from './localizeCategory'
-import { buildSeoMetadata, getMediaURL } from './seo'
+import { buildSeoMetadata, getMediaDimensions, getMediaURL } from './seo'
 
 type MetaDoc = Partial<Page> | Partial<Post>
 
@@ -34,6 +34,7 @@ export const generateMeta = async (args: {
     .filter((name): name is string => Boolean(name))
 
   const image = getMediaURL(doc?.meta?.image, 'og')
+  const imageDimensions = getMediaDimensions(doc?.meta?.image, 'og')
   const imageAlt =
     doc?.meta?.image && typeof doc.meta.image === 'object' ? doc.meta.image.alt : undefined
 
@@ -45,6 +46,8 @@ export const generateMeta = async (args: {
     path: resolvedPath,
     image,
     imageAlt,
+    imageWidth: imageDimensions?.width,
+    imageHeight: imageDimensions?.height,
     type: type ?? (isPost ? 'article' : 'website'),
     publishedTime: post?.publishedAt,
     modifiedTime: doc?.updatedAt,

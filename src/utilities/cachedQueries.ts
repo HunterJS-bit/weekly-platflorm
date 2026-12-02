@@ -37,6 +37,36 @@ const MAGAZINE_POST_SELECT = {
   updatedAt: true,
 } as const
 
+// Fields the article page actually renders. `comments`, `featured`, `pinned`
+// and the other admin-only columns are intentionally excluded to keep the RSC
+// payload small.
+const POST_DETAIL_SELECT = {
+  categories: true,
+  content: true,
+  createdAt: true,
+  heroImage: true,
+  meta: true,
+  populatedAuthors: true,
+  publishedAt: true,
+  relatedPosts: true,
+  slug: true,
+  tags: true,
+  title: true,
+  updatedAt: true,
+  authors: true,
+} as const
+
+// Fields consumed by `CmsPageView` + `generateMeta`.
+const PAGE_DETAIL_SELECT = {
+  createdAt: true,
+  hero: true,
+  layout: true,
+  meta: true,
+  slug: true,
+  title: true,
+  updatedAt: true,
+} as const
+
 const fetchPublishedPost = async (slug: string): Promise<Post | null> => {
   const payload = await getPayload({ config: configPromise })
 
@@ -47,6 +77,7 @@ const fetchPublishedPost = async (slug: string): Promise<Post | null> => {
     limit: 1,
     overrideAccess: false,
     pagination: false,
+    select: POST_DETAIL_SELECT,
     where: { slug: { equals: slug } },
   })
 
@@ -63,6 +94,7 @@ const fetchPublishedPage = async (slug: string): Promise<Page | null> => {
     limit: 1,
     overrideAccess: false,
     pagination: false,
+    select: PAGE_DETAIL_SELECT,
     where: { slug: { equals: slug } },
   })
 

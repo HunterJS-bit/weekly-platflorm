@@ -4,7 +4,6 @@ import { getMessages } from 'next-intl/server'
 
 import { cn } from '@/utilities/ui'
 import { Archivo, Fraunces } from 'next/font/google'
-import { GeistMono } from 'geist/font/mono'
 import React from 'react'
 
 import { JsonLd } from '@/components/JsonLd'
@@ -48,7 +47,7 @@ export default async function RootLayout({ children, params }: LocaleParams & {
 
   return (
     <html
-      className={cn(archivo.variable, fraunces.variable, GeistMono.variable, archivo.className)}
+      className={cn(archivo.variable, fraunces.variable, archivo.className)}
       data-theme={defaultTheme}
       lang={resolvedLocale}
       suppressHydrationWarning
@@ -87,7 +86,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
     description: DEFAULT_DESCRIPTION,
     alternates: {
       canonical: '/',
-      languages: { [localeBcp47(resolvedLocale)]: '/' },
+      languages: { [localeBcp47(resolvedLocale)]: '/', 'x-default': '/' },
     },
     openGraph: mergeOpenGraph(undefined, resolvedLocale),
     twitter: {

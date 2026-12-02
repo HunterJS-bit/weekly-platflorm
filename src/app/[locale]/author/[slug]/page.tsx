@@ -10,7 +10,7 @@ import { CategoryPills, MetaRow } from '@/components/Magazine/MetaRow'
 import { PostImage } from '@/components/Magazine/PostImage'
 import { JsonLd } from '@/components/JsonLd'
 import { Link } from '@/i18n/navigation'
-import { buildSeoMetadata, getMediaURL } from '@/utilities/seo'
+import { buildSeoMetadata, getMediaDimensions, getMediaURL } from '@/utilities/seo'
 import { authorJsonLd, breadcrumbJsonLd } from '@/utilities/structuredData'
 
 type Args = {
@@ -36,12 +36,18 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
 
   const name = author.name || t('label')
 
+  const authorImage =
+    author.meta?.image && typeof author.meta.image === 'object' ? author.meta.image : author.avatar
+  const imageDimensions = getMediaDimensions(authorImage, 'og')
+
   return buildSeoMetadata({
     title: name,
     description: author.bio || t('metadataDescription', { name }),
     path: `/author/${slug}`,
-    image: getMediaURL(author.meta?.image, 'og') || getMediaURL(author.avatar, 'og'),
+    image: getMediaURL(authorImage, 'og'),
     imageAlt: name,
+    imageWidth: imageDimensions?.width,
+    imageHeight: imageDimensions?.height,
     locale,
   })
 }

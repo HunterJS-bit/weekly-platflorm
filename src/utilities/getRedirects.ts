@@ -16,11 +16,12 @@ export async function getRedirects(depth = 1) {
 }
 
 /**
- * Returns a unstable_cache function mapped with the cache tag for 'redirects'.
+ * Cached redirect lookup mapped to the 'redirects' cache tag.
  *
- * Cache all redirects together to avoid multiple fetches.
+ * Cache all redirects together to avoid multiple fetches. This is a single
+ * cached function rather than a factory, so callers do not build a new
+ * `unstable_cache` wrapper (and a new cache key) on every render.
  */
-export const getCachedRedirects = () =>
-  unstable_cache(async () => getRedirects(), ['redirects'], {
-    tags: ['redirects'],
-  })
+export const getCachedRedirects = unstable_cache(getRedirects, ['redirects'], {
+  tags: ['redirects'],
+})
