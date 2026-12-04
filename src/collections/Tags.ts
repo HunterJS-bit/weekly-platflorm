@@ -4,6 +4,8 @@ import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
 import { slugField } from 'payload'
 
+import { revalidateEntity } from './hooks/revalidateEntity'
+
 export const Tags: CollectionConfig = {
   slug: 'tags',
   access: {
@@ -15,6 +17,7 @@ export const Tags: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
   },
+  hooks: revalidateEntity('/tag', ['tags']),
   fields: [
     {
       name: 'title',

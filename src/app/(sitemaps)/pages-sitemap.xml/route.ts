@@ -17,7 +17,7 @@ const getPagesSitemap = unstable_cache(
     const payload = await getPayload({ config })
     const SITE_URL = getServerSideURL().replace(/\/$/, '')
 
-    const [pages, categories, authors, postCount] = await Promise.all([
+    const [pages, categories, authors, tags, postCount] = await Promise.all([
       payload.find({
         collection: 'pages',
         overrideAccess: false,
@@ -48,6 +48,17 @@ const getPagesSitemap = unstable_cache(
       }),
       payload.find({
         collection: 'users',
+        overrideAccess: false,
+        depth: 0,
+        limit: 1000,
+        pagination: false,
+        select: {
+          slug: true,
+          updatedAt: true,
+        },
+      }),
+      payload.find({
+        collection: 'tags',
         overrideAccess: false,
         depth: 0,
         limit: 1000,
@@ -122,6 +133,13 @@ const getPagesSitemap = unstable_cache(
       if (!author?.slug) continue
 
       add(`${SITE_URL}/author/${author.slug}`, author.updatedAt)
+    }
+
+    // Tag archives.
+    for (const tag of tags.docs) {
+      if (!tag?.slug) continue
+
+      add(`${SITE_URL}/tag/${tag.slug}`, tag.updatedAt)
     }
 
     // Paginated article listings.
