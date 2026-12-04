@@ -234,6 +234,24 @@ export interface Post {
   id: number;
   title: string;
   heroImage?: (number | null) | Media;
+  /**
+   * Okvir „Kratka verzija“ na vrhu članka. Možete uneti kratak tekst i/ili do 5 teza.
+   */
+  summary?: {
+    /**
+     * Opcionalni kratak pasus koji se prikazuje iznad teza.
+     */
+    text?: string | null;
+    /**
+     * Opcionalne kratke teze (preporučeno 3–5).
+     */
+    points?:
+      | {
+          point: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
   content: {
     root: {
       type: string;
@@ -276,6 +294,7 @@ export interface Post {
         id?: string | null;
         name?: string | null;
         slug?: string | null;
+        bio?: string | null;
       }[]
     | null;
   /**
@@ -1369,6 +1388,17 @@ export interface TagsSelect<T extends boolean = true> {
 export interface PostsSelect<T extends boolean = true> {
   title?: T;
   heroImage?: T;
+  summary?:
+    | T
+    | {
+        text?: T;
+        points?:
+          | T
+          | {
+              point?: T;
+              id?: T;
+            };
+      };
   content?: T;
   relatedPosts?: T;
   categories?: T;
@@ -1391,6 +1421,7 @@ export interface PostsSelect<T extends boolean = true> {
         id?: T;
         name?: T;
         slug?: T;
+        bio?: T;
       };
   generateSlug?: T;
   slug?: T;

@@ -97,13 +97,51 @@ export const Posts: CollectionConfig<'posts'> = {
               relationTo: 'media',
             },
             {
+              name: 'summary',
+              type: 'group',
+              label: 'Kratka verzija',
+              admin: {
+                description:
+                  'Okvir „Kratka verzija“ na vrhu članka. Možete uneti kratak tekst i/ili do 5 teza.',
+              },
+              fields: [
+                {
+                  name: 'text',
+                  type: 'textarea',
+                  label: 'Uvodni tekst',
+                  admin: {
+                    description: 'Opcionalni kratak pasus koji se prikazuje iznad teza.',
+                  },
+                },
+                {
+                  name: 'points',
+                  type: 'array',
+                  label: 'Teze',
+                  labels: {
+                    singular: 'Stavka',
+                    plural: 'Stavke',
+                  },
+                  admin: {
+                    description: 'Opcionalne kratke teze (preporučeno 3–5).',
+                  },
+                  fields: [
+                    {
+                      name: 'point',
+                      type: 'textarea',
+                      required: true,
+                    },
+                  ],
+                },
+              ],
+            },
+            {
               name: 'content',
               type: 'richText',
               editor: lexicalEditor({
                 features: ({ rootFeatures }) => {
                   return [
                     ...rootFeatures,
-                    HeadingFeature({ enabledHeadingSizes: ['h1', 'h2', 'h3', 'h4'] }),
+                    HeadingFeature({ enabledHeadingSizes: ['h2', 'h3', 'h4'] }),
                     BlocksFeature({ blocks: [Banner, Code, MediaBlock] }),
                     FixedToolbarFeature(),
                     InlineToolbarFeature(),
@@ -266,6 +304,10 @@ export const Posts: CollectionConfig<'posts'> = {
         {
           name: 'slug',
           type: 'text',
+        },
+        {
+          name: 'bio',
+          type: 'textarea',
         },
       ],
     },
