@@ -77,6 +77,16 @@
       "next": "Sledeća"
     }
   },
+  "tag": {
+    "metadataDescription": "Članci sa oznakom {title} na Infotaktik platformi.",
+    "label": "Oznaka",
+    "notFound": "Oznaka nije pronađena",
+    "noPosts": "Još uvek nema članaka sa ovom oznakom.",
+    "pagination": {
+      "previous": "Prethodna",
+      "next": "Sledeća"
+    }
+  },
   "posts": {
     "title": "Članci",
     "metadataDescription": "Pregledajte najnovije članke, priče i ideje iz redakcije Infotaktik.",
@@ -94,6 +104,9 @@
     "commentsWithCount": "Komentari ({count})",
     "share": "Podeli",
     "author": "Autor",
+    "aboutAuthor": "O autoru",
+    "viewAllArticles": "Svi članci autora",
+    "shortVersion": "Kratka verzija",
     "datePublished": "Datum objave",
     "shareThoughts": "Podelite svoje mišljenje...",
     "posting": "Objavljivanje...",
