@@ -1,5 +1,6 @@
 import type { TextFieldSingleValidation } from 'payload'
 import {
+  BlockquoteFeature,
   BoldFeature,
   ItalicFeature,
   LinkFeature,
@@ -15,6 +16,7 @@ import {
 export const defaultLexical = lexicalEditor({
   features: [
     ParagraphFeature(),
+    BlockquoteFeature(),
     UnderlineFeature(),
     BoldFeature(),
     ItalicFeature(),
