@@ -69,11 +69,15 @@ export const articleJsonLd = ({
 
   const authors = (post.populatedAuthors ?? [])
     .filter((author) => Boolean(author.name))
-    .map((author) => ({
-      '@type': 'Person',
-      name: author.name,
-      ...(author.slug ? { url: absoluteUrl(`/author/${author.slug}`) } : {}),
-    }))
+    .map((author) => {
+      const authorUrl = author.slug ? absoluteUrl(`/author/${author.slug}`) : undefined
+
+      return {
+        '@type': 'Person',
+        name: author.name,
+        ...(authorUrl ? { url: authorUrl, '@id': `${authorUrl}#person` } : {}),
+      }
+    })
 
   const categories = (post.categories ?? [])
     .filter((category): category is Category => typeof category === 'object')
@@ -175,6 +179,7 @@ export const authorJsonLd = ({
     inLanguage: localeBcp47(normalizeLocale(locale)),
     mainEntity: {
       '@type': 'Person',
+      '@id': `${url}#person`,
       name: author.name || SITE_NAME,
       description: author.bio || undefined,
       image: image || undefined,
