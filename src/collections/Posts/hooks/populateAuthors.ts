@@ -26,6 +26,7 @@ export const populateAuthors: CollectionAfterReadHook = async ({ doc, req, req: 
             id: authorDoc.id,
             name: authorDoc.name,
             slug: authorDoc.slug,
+            bio: authorDoc.bio,
           }))
         }
       } catch {
