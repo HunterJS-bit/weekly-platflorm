@@ -3,6 +3,7 @@ import { buildMagazineFeed } from '@/components/Magazine/fromCms'
 import { PostImage } from '@/components/Magazine/PostImage'
 import { JsonLd } from '@/components/JsonLd'
 import { getTranslations } from 'next-intl/server'
+import { notFound } from 'next/navigation'
 import React from 'react'
 
 import { Link } from '@/i18n/navigation'
@@ -28,10 +29,11 @@ const POSTS_PER_PAGE = 12
 
 export async function generateMetadata({
   params: paramsPromise,
-}: {
-  params: Args['params']
-}): Promise<Metadata> {
+  searchParams: searchParamsPromise,
+}: Args): Promise<Metadata> {
   const { locale = 'sr', slug = '' } = await paramsPromise
+  const { page: pageParam = '1' } = await searchParamsPromise
+  const currentPage = Math.max(1, parseInt(pageParam, 10) || 1)
   const t = await getTranslations('category')
   const category = await getCachedCategory(slug)
 
@@ -53,7 +55,8 @@ export async function generateMetadata({
   return buildSeoMetadata({
     title,
     description,
-    path: `/category/${slug}`,
+    path:
+      currentPage > 1 ? `/category/${slug}?page=${currentPage}` : `/category/${slug}`,
     image: getMediaURL(category.meta?.image, 'og'),
     imageAlt: category.meta?.image && typeof category.meta.image === 'object'
       ? category.meta.image.alt
@@ -72,17 +75,11 @@ export default async function CategoryPage({
   const tPost = await getTranslations('post')
   const { locale = 'sr', slug = '' } = await paramsPromise
   const { page: pageParam = '1' } = await searchParamsPromise
-  const currentPage = parseInt(pageParam, 10) || 1
+  const currentPage = Math.max(1, parseInt(pageParam, 10) || 1)
 
   const categoryData = await getCachedCategory(slug)
 
-  if (!categoryData) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <h1 className="text-2xl text-gray-600">{t('notFound')}</h1>
-      </div>
-    )
-  }
+  if (!categoryData) notFound()
 
   const categoryTitle = localizeCategoryTitle(categoryData, locale)
   const categoryDescription = localizeCategoryDescription(categoryData, locale)
@@ -92,6 +89,8 @@ export default async function CategoryPage({
 
   const feed = buildMagazineFeed(posts.docs, locale)
   const totalPages = Math.ceil((posts.totalDocs || 0) / POSTS_PER_PAGE)
+
+  if (currentPage > Math.max(1, totalPages)) notFound()
 
   return (
     <div className="bg-[#f9f9f9] text-[#111] dark:bg-[#111] dark:text-white min-h-screen">
