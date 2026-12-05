@@ -2,7 +2,7 @@ import configPromise from '@payload-config'
 import { unstable_cache } from 'next/cache'
 import { getPayload, type Where } from 'payload'
 
-import type { Category, Page, Post, User } from '@/payload-types'
+import type { Category, Page, Post, Tag, User } from '@/payload-types'
 
 export type CachedPostsResult = {
   docs: Post[]
@@ -50,6 +50,7 @@ const POST_DETAIL_SELECT = {
   publishedAt: true,
   relatedPosts: true,
   slug: true,
+  summary: true,
   tags: true,
   title: true,
   updatedAt: true,
@@ -163,6 +164,46 @@ const fetchCategoryPosts = async (
   }
 }
 
+const fetchTag = async (slug: string): Promise<Tag | null> => {
+  const payload = await getPayload({ config: configPromise })
+
+  const result = await payload.find({
+    collection: 'tags',
+    depth: 0,
+    limit: 1,
+    overrideAccess: false,
+    where: { slug: { equals: slug } },
+  })
+
+  return result.docs[0] || null
+}
+
+const fetchTagPosts = async (
+  tagId: number | string,
+  page: number,
+): Promise<CachedPostsResult> => {
+  const payload = await getPayload({ config: configPromise })
+
+  const result = await payload.find({
+    collection: 'posts',
+    depth: 1,
+    draft: false,
+    limit: 12,
+    overrideAccess: false,
+    page,
+    select: MAGAZINE_POST_SELECT,
+    sort: '-publishedAt',
+    where: { tags: { in: [tagId] } },
+  })
+
+  return {
+    docs: result.docs,
+    page: result.page,
+    totalDocs: result.totalDocs,
+    totalPages: result.totalPages,
+  }
+}
+
 const fetchAuthor = async (slug: string): Promise<User | null> => {
   const payload = await getPayload({ config: configPromise })
   const isID = /^\d+$/.test(slug)
@@ -265,6 +306,14 @@ export const getCachedCategory = unstable_cache(fetchCategory, ['category'], {
 })
 
 export const getCachedCategoryPosts = unstable_cache(fetchCategoryPosts, ['category-posts'], {
+  tags: ['posts'],
+})
+
+export const getCachedTag = unstable_cache(fetchTag, ['tag'], {
+  tags: ['tags'],
+})
+
+export const getCachedTagPosts = unstable_cache(fetchTagPosts, ['tag-posts'], {
   tags: ['posts'],
 })
 
