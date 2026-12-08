@@ -59,7 +59,9 @@ export default async function RootLayout({ children, params }: LocaleParams & {
         <link href="/favicon-32x32.png" rel="icon" type="image/png" sizes="32x32" />
         <link href="/favicon-48x48.png" rel="icon" type="image/png" sizes="48x48" />
         <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
-        <meta name="google-site-verification" content="Ttbzuw-1FrQ2BQEjV3rNPri8aEHwVinGGuFzi_oUThg" />
+        {process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && (
+          <meta name="google-site-verification" content={process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION} />
+        )}
         {process.env.NEXT_PUBLIC_GTM_ID && (
           <>
             <script async src={`https://www.googletagmanager.com/gtm.js?id=${process.env.NEXT_PUBLIC_GTM_ID}`} />
