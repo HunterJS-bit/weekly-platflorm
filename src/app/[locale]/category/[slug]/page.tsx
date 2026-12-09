@@ -3,15 +3,20 @@ import { buildMagazineFeed } from '@/components/Magazine/fromCms'
 import { PostImage } from '@/components/Magazine/PostImage'
 import { JsonLd } from '@/components/JsonLd'
 import { getTranslations } from 'next-intl/server'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import React from 'react'
 
 import { Link } from '@/i18n/navigation'
-import { getCachedCategory, getCachedCategoryPosts } from '@/utilities/cachedQueries'
+import {
+  getCachedCategory,
+  getCachedCategoryPosts,
+  getCachedTag,
+} from '@/utilities/cachedQueries'
 import {
   localizeCategoryDescription,
   localizeCategoryTitle,
 } from '@/utilities/localizeCategory'
+import { localizedPath, normalizeLocale } from '@/utilities/locale'
 import { buildSeoMetadata, getMediaDimensions, getMediaURL } from '@/utilities/seo'
 import { breadcrumbJsonLd, categoryJsonLd } from '@/utilities/structuredData'
 
@@ -38,6 +43,20 @@ export async function generateMetadata({
   const category = await getCachedCategory(slug)
 
   if (!category) {
+    // Some legacy links point at `/category/<tag-slug>` (e.g. /category/vlada)
+    // even though the slug is a tag. Send those to the real archive instead of
+    // serving a 404 with a noindex meta tag.
+    const tag = await getCachedTag(slug)
+
+    if (tag) {
+      return buildSeoMetadata({
+        title: tag.title,
+        description: tag.description,
+        path: `/tag/${slug}`,
+        locale,
+      })
+    }
+
     return buildSeoMetadata({
       title: t('notFound'),
       path: `/category/${slug}`,
@@ -79,7 +98,18 @@ export default async function CategoryPage({
 
   const categoryData = await getCachedCategory(slug)
 
-  if (!categoryData) notFound()
+  if (!categoryData) {
+    const tag = await getCachedTag(slug)
+
+    if (tag) {
+      const target =
+        currentPage > 1 ? `/tag/${slug}?page=${currentPage}` : `/tag/${slug}`
+
+      permanentRedirect(localizedPath(normalizeLocale(locale), target))
+    }
+
+    notFound()
+  }
 
   const categoryTitle = localizeCategoryTitle(categoryData, locale)
   const categoryDescription = localizeCategoryDescription(categoryData, locale)
