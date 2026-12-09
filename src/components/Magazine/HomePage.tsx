@@ -200,24 +200,26 @@ export const MagazineHomePage = async ({
             </div>
           </div>
 
-          <div>
-            <SectionTitle>{t('popularTags')}</SectionTitle>
-            <div className="flex flex-wrap gap-2">
-              {tags.map((tag) => (
-                <Link
-                  key={tag.slug || tag.title}
-                  href={
-                    tag.slug
-                      ? `/tag/${tag.slug}`
-                      : `/search?q=${encodeURIComponent(tag.title)}`
-                  }
-                  className="rounded-full bg-[#ececec] px-3 py-1.5 text-[11px] tracking-[0.14em] uppercase text-[#666] hover:bg-[#e0e0e0] dark:bg-white/10 dark:text-white/70"
-                >
-                  {tag.title}
-                </Link>
-              ))}
+          {tags.length > 0 && (
+            <div>
+              <SectionTitle>{t('popularTags')}</SectionTitle>
+              <div className="flex flex-wrap gap-2">
+                {tags.map((tag) => (
+                  <Link
+                    key={tag.slug || tag.title}
+                    href={
+                      tag.slug
+                        ? `/tag/${tag.slug}`
+                        : `/search?q=${encodeURIComponent(tag.title)}`
+                    }
+                    className="rounded-full bg-[#ececec] px-3 py-1.5 text-[11px] tracking-[0.14em] uppercase text-[#666] hover:bg-[#e0e0e0] dark:bg-white/10 dark:text-white/70"
+                  >
+                    {tag.title}
+                  </Link>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </aside>
       </section>
 
