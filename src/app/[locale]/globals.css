@@ -292,6 +292,40 @@
   line-height: 1.5;
 }
 
+/* Comparison/data tables inserted with the lexical table feature. The default
+   converter wraps the table in `.lexical-table-container`, so we can give it a
+   horizontal scroll area on small screens and a readable header/zebra style. */
+.article-prose .lexical-table-container {
+  margin-block: 2rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.article-prose .lexical-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.article-prose .lexical-table th,
+.article-prose .lexical-table td {
+  border: 1px solid var(--border) !important;
+  padding: 0.7rem 0.9rem !important;
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-prose .lexical-table th {
+  background: var(--card);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.article-prose .lexical-table tr:nth-child(even) td {
+  background: color-mix(in oklch, var(--card) 55%, transparent);
+}
+
 .article-prose > p:first-of-type::first-letter {
   float: left;
   padding-right: 0.12em;
