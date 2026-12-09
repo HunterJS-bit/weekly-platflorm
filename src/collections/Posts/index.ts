@@ -14,7 +14,11 @@ import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 import { isAdminOrEditor } from '../../access/roles'
 import { Banner } from '../../blocks/Banner/config'
 import { Code } from '../../blocks/Code/config'
+import { FAQ } from '../../blocks/FAQ/config'
+import { KeyFigures } from '../../blocks/KeyFigures/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
+import { Steps } from '../../blocks/Steps/config'
+import { Timeline } from '../../blocks/Timeline/config'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { populateAuthors } from './hooks/populateAuthors'
 import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
@@ -142,7 +146,9 @@ export const Posts: CollectionConfig<'posts'> = {
                   return [
                     ...rootFeatures,
                     HeadingFeature({ enabledHeadingSizes: ['h2', 'h3', 'h4'] }),
-                    BlocksFeature({ blocks: [Banner, Code, MediaBlock] }),
+                    BlocksFeature({
+                      blocks: [Banner, Code, FAQ, KeyFigures, MediaBlock, Steps, Timeline],
+                    }),
                     FixedToolbarFeature(),
                     InlineToolbarFeature(),
                     HorizontalRuleFeature(),
@@ -151,6 +157,10 @@ export const Posts: CollectionConfig<'posts'> = {
               }),
               label: false,
               required: true,
+              admin: {
+                description:
+                  'Započnite direktnim odgovorom, pa razradite kroz podnaslove (H2/H3). Za pregled najvažnijih podataka koristite „Ključne brojke“, za hronologiju „Hronološku tabelu“, za postupke „Koraci“, a za pitanja i odgovore „Česta pitanja“.',
+              },
             },
           ],
           label: 'Content',

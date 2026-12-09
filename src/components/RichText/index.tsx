@@ -16,15 +16,32 @@ import { CodeBlock, CodeBlockProps } from '@/blocks/Code/Component'
 import type {
   BannerBlock as BannerBlockProps,
   CallToActionBlock as CTABlockProps,
+  FAQBlock as FAQBlockProps,
+  KeyFiguresBlock as KeyFiguresBlockProps,
   MediaBlock as MediaBlockProps,
+  StepsBlock as StepsBlockProps,
+  TimelineBlock as TimelineBlockProps,
 } from '@/payload-types'
 import { BannerBlock } from '@/blocks/Banner/Component'
 import { CallToActionBlock } from '@/blocks/CallToAction/Component'
+import { FAQBlock } from '@/blocks/FAQ/Component'
+import { KeyFiguresBlock } from '@/blocks/KeyFigures/Component'
+import { StepsBlock } from '@/blocks/Steps/Component'
+import { TimelineBlock } from '@/blocks/Timeline/Component'
 import { cn } from '@/utilities/ui'
 
 type NodeTypes =
   | DefaultNodeTypes
-  | SerializedBlockNode<CTABlockProps | MediaBlockProps | BannerBlockProps | CodeBlockProps>
+  | SerializedBlockNode<
+      | CTABlockProps
+      | MediaBlockProps
+      | BannerBlockProps
+      | CodeBlockProps
+      | FAQBlockProps
+      | KeyFiguresBlockProps
+      | StepsBlockProps
+      | TimelineBlockProps
+    >
 
 const internalDocToHref = ({ linkNode }: { linkNode: SerializedLinkNode }) => {
   const { value, relationTo } = linkNode.fields.doc!
@@ -52,6 +69,10 @@ const jsxConverters: JSXConvertersFunction<NodeTypes> = ({ defaultConverters }) 
     ),
     code: ({ node }) => <CodeBlock className="col-start-2" {...node.fields} />,
     cta: ({ node }) => <CallToActionBlock {...node.fields} />,
+    faq: ({ node }) => <FAQBlock {...node.fields} />,
+    keyFigures: ({ node }) => <KeyFiguresBlock {...node.fields} />,
+    steps: ({ node }) => <StepsBlock {...node.fields} />,
+    timeline: ({ node }) => <TimelineBlock {...node.fields} />,
   },
 })
 
