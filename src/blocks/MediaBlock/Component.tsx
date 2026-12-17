@@ -29,7 +29,6 @@ export const MediaBlock: React.FC<Props> = (props) => {
     imgClassName,
     media,
     staticImage,
-    disableInnerContainer,
   } = props
 
   const mediaResource = media && typeof media === 'object' ? media : null
@@ -73,10 +72,11 @@ export const MediaBlock: React.FC<Props> = (props) => {
   const image = (
     <Media
       imgClassName={cn(
-        'rounded-[0.8rem]',
+        'mx-auto block h-auto w-full rounded-[0.8rem]',
         !hasCaptionBar && 'border border-border',
         imgClassName,
       )}
+      pictureClassName="block w-full"
       resource={media}
       src={staticImage}
     />
@@ -123,11 +123,7 @@ export const MediaBlock: React.FC<Props> = (props) => {
         ) : hasCaptionBar ? (
           // Caption shares the image frame so it reads as part of the picture
           // instead of a detached paragraph below it.
-          <div
-            className={cn('overflow-hidden rounded-[0.8rem] border border-border bg-muted/40', {
-              container: !disableInnerContainer,
-            })}
-          >
+          <div className="overflow-hidden rounded-[0.8rem] border border-border bg-muted/40">
             {imageWithLightbox}
             <div className="border-t border-border px-4 py-3">
               <div className={cn('mx-auto text-center', captionClassName)}>
