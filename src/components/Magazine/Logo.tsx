@@ -1,7 +1,8 @@
 'use client'
-import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import React from 'react'
+
+import { Link } from '@/i18n/navigation'
 
 import { useTheme } from '@/providers/Theme'
 
