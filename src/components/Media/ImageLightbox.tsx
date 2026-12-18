@@ -120,20 +120,20 @@ export const ImageLightbox: React.FC<Props> = ({ alt, children, details, height,
               <X className="size-5" aria-hidden="true" />
             </button>
 
-            <div className="flex max-h-full w-full max-w-[min(96vw,1400px)] flex-col items-center gap-4">
-              <div className="w-full overflow-hidden rounded-[1.5rem] bg-[#111] shadow-2xl">
+            <div className="flex max-h-full w-full flex-col items-center gap-4">
+              <div className="overflow-hidden rounded-[1.5rem] bg-[#111] shadow-2xl">
                 <Image
                   src={src}
                   alt={alt}
                   width={width || 1600}
                   height={height || 900}
-                  sizes="(max-width: 768px) 100vw, 1400px"
+                  sizes="(max-width: 768px) 96vw, 1400px"
                   quality={90}
-                  className="mx-auto h-auto max-h-[78vh] w-auto object-contain"
+                  className="mx-auto block h-auto max-h-[82vh] w-auto max-w-[min(96vw,1400px)] object-contain"
                 />
               </div>
               {details && (
-                <div className="max-w-3xl text-center text-sm leading-6 text-white/80 [&_a]:text-white [&_a]:underline [&_a]:underline-offset-2 [&_p]:m-0">
+                <div className="max-w-[min(96vw,1400px)] text-center text-sm leading-6 text-white/80 [&_a]:text-white [&_a]:underline [&_a]:underline-offset-2 [&_p]:m-0">
                   {details}
                 </div>
               )}
