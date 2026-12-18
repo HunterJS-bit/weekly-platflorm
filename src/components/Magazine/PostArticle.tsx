@@ -39,6 +39,8 @@ export const PostArticle = async ({
   draft?: boolean
 }) => {
   const t = await getTranslations('post')
+  const tCommon = await getTranslations('common')
+  const tNav = await getTranslations('nav')
   const postPath = `/posts/${post.slug}`
   const url = postPath
   const primaryCategory = (post.categories ?? []).find(
@@ -46,8 +48,8 @@ export const PostArticle = async ({
   )
 
   const breadcrumbs = [
-    { name: 'Početna', path: '/' },
-    { name: 'Članci', path: '/posts' },
+    { name: tCommon('home'), path: '/' },
+    { name: tNav('posts'), path: '/posts' },
     ...(primaryCategory
       ? [
           {
